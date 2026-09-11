@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "test": "bun test",
     "build": "npm run all-licenses && next build",
     "start": "next build && next start",
     "lint": "next lint",
     "dep:gen": "license-report --only=prod --output=json > public/licenses.json",
-    "backend-licenses": "python scripts/generate_backend_licenses.py",
+    "backend-licenses": "python3 scripts/generate_backend_licenses.py",
     "all-licenses": "npm run dep:gen && npm run backend-licenses"
   },
   "dependencies": {

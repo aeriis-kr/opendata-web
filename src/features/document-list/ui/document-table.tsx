@@ -281,7 +281,7 @@ export function DocumentTableSkeleton() {
             <TableRow>
               {columns.map((col, index) => (
                 <TableHead
-                  key={String(col.accessorKey ?? index)}
+                  key={"accessorKey" in col ? String(col.accessorKey) : index}
                   className="py-3"
                 />
               ))}

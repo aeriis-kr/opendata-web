@@ -21,6 +21,7 @@ import { Header } from "@/widgets/header";
 import { Footer } from "@/widgets/footer";
 import { QueryProvider } from "./provider/query-provider";
 import { DataTableProvider } from "@/features/document-list";
+import { Chatbot } from "@/features/chatbot";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -74,6 +75,7 @@ export default function RootLayout({
             </main>
               <Footer />
             </div>
+            <Chatbot />
           </DataTableProvider>
         </QueryProvider>
         <Toaster />
