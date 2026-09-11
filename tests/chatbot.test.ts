@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   parseSseBlock,
   parseSseStream,
+  streamChat,
 } from "../src/features/chatbot/api/chatApi";
 import {
   chatReducer,
@@ -39,6 +40,65 @@ describe("chat SSE", () => {
       { type: "delta", text: "서" },
       { type: "delta", text: "울" },
     ]);
+  });
+});
+
+describe("chat endpoint", () => {
+  test("uses the chat API URL instead of the document API URL", async () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    const chatApiUrl = process.env.NEXT_PUBLIC_CHAT_API_URL;
+    const fetch = globalThis.fetch;
+    const expectedUrl = "https://chat.example.test/api/v1/chat";
+    process.env.NEXT_PUBLIC_API_URL = "https://mcp.example.test";
+    process.env.NEXT_PUBLIC_CHAT_API_URL = "https://chat.example.test";
+    globalThis.fetch = async (input) =>
+      String(input) === expectedUrl
+        ? new Response("event: done\ndata: {}\n\n")
+        : new Response(JSON.stringify({ message: "잘못된 챗봇 주소입니다." }), {
+            status: 404,
+          });
+
+    try {
+      const events = [];
+      for await (const event of streamChat(
+        [{ role: "user", content: "서울 데이터" }],
+        new AbortController().signal,
+      )) {
+        events.push(event);
+      }
+
+      expect(events).toEqual([{ type: "done" }]);
+    } finally {
+      globalThis.fetch = fetch;
+      if (apiUrl === undefined) delete process.env.NEXT_PUBLIC_API_URL;
+      else process.env.NEXT_PUBLIC_API_URL = apiUrl;
+      if (chatApiUrl === undefined) delete process.env.NEXT_PUBLIC_CHAT_API_URL;
+      else process.env.NEXT_PUBLIC_CHAT_API_URL = chatApiUrl;
+    }
+  });
+
+  test("rejects an unset chat API URL before requesting", async () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    const chatApiUrl = process.env.NEXT_PUBLIC_CHAT_API_URL;
+    const fetch = globalThis.fetch;
+    process.env.NEXT_PUBLIC_API_URL = "https://mcp.example.test";
+    delete process.env.NEXT_PUBLIC_CHAT_API_URL;
+    globalThis.fetch = async () => new Response("event: done\ndata: {}\n\n");
+
+    try {
+      await expect(
+        streamChat(
+          [{ role: "user", content: "서울 데이터" }],
+          new AbortController().signal,
+        ).next(),
+      ).rejects.toThrow("챗봇 API 주소가 설정되지 않았습니다.");
+    } finally {
+      globalThis.fetch = fetch;
+      if (apiUrl === undefined) delete process.env.NEXT_PUBLIC_API_URL;
+      else process.env.NEXT_PUBLIC_API_URL = apiUrl;
+      if (chatApiUrl === undefined) delete process.env.NEXT_PUBLIC_CHAT_API_URL;
+      else process.env.NEXT_PUBLIC_CHAT_API_URL = chatApiUrl;
+    }
   });
 });
 

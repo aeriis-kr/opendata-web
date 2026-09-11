@@ -96,7 +96,10 @@ export async function* streamChat(
   messages: ChatRequestMessage[],
   signal: AbortSignal,
 ) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
+  const baseUrl = process.env.NEXT_PUBLIC_CHAT_API_URL?.replace(/\/$/, "");
+  if (!baseUrl) {
+    throw new ChatApiError("챗봇 API 주소가 설정되지 않았습니다.");
+  }
   const response = await fetch(`${baseUrl}/api/v1/chat`, {
     method: "POST",
     headers: {
