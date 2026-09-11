@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
-import { Bot, Send, X } from "lucide-react";
+import { Bot, LoaderCircle, Send, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -155,53 +155,68 @@ export function Chatbot() {
           </div>
         ) : null}
 
-        {state.messages.map((message) => (
-          <div
-            key={message.id}
-            className={message.role === "user" ? "flex justify-end" : "flex"}
-          >
+        {state.messages.map((message) => {
+          const showStatus =
+            message.role === "assistant" &&
+            message.status === "streaming" &&
+            !message.content &&
+            state.statusMessage;
+
+          return (
             <div
+              key={message.id}
               className={
-                message.role === "user"
-                  ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-primary-foreground"
-                  : "max-w-[92%] rounded-2xl rounded-bl-sm bg-muted px-3 py-2 text-sm"
+                message.role === "user" ? "flex justify-end" : "flex"
               }
             >
-              {message.role === "assistant" ? (
-                <div className="space-y-2 break-words [&_a]:text-primary [&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_p]:whitespace-pre-wrap [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc">
-                  {message.content ? (
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                      {message.content}
-                    </ReactMarkdown>
-                  ) : null}
-                  {message.error ? (
-                    <p role="alert" className="text-destructive">
-                      {message.error}
-                    </p>
-                  ) : null}
+              {showStatus ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="inline-flex max-w-[92%] items-center gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 py-2 text-sm font-medium text-primary shadow-sm"
+                >
+                  <LoaderCircle
+                    className="size-4 shrink-0 animate-spin"
+                    aria-hidden="true"
+                  />
+                  <span>{state.statusMessage}</span>
                 </div>
               ) : (
-                <p className="whitespace-pre-wrap break-words">
-                  {message.content}
-                </p>
+                <div
+                  className={
+                    message.role === "user"
+                      ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-primary-foreground"
+                      : "max-w-[92%] rounded-2xl rounded-bl-sm bg-muted px-3 py-2 text-sm"
+                  }
+                >
+                  {message.role === "assistant" ? (
+                    <div className="space-y-2 break-words [&_a]:text-primary [&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_p]:whitespace-pre-wrap [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_td]:border [&_td]:p-1.5 [&_th]:border [&_th]:p-1.5 [&_ul]:list-disc">
+                      {message.content ? (
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                          {message.content}
+                        </ReactMarkdown>
+                      ) : null}
+                      {message.error ? (
+                        <p role="alert" className="text-destructive">
+                          {message.error}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap break-words">
+                      {message.content}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         <div ref={endRef} />
       </div>
 
       <div className="border-t p-3">
-        <p
-          className="mb-2 min-h-5 text-xs text-muted-foreground"
-          aria-live="polite"
-        >
-          {state.statusMessage ??
-            (state.limitReached
-              ? "내일 0시(한국 시간)에 다시 사용할 수 있어요."
-              : "")}
-        </p>
         <div className="flex items-end gap-2">
           <Textarea
             ref={inputRef}
