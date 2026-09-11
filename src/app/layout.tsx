@@ -71,8 +71,8 @@ export default function RootLayout({
             <div className="min-h-screen flex flex-col bg-background">
               <Header />
               <main className="flex-1 pt-6 md:pt-10 px-4 md:px-6 pb-24 md:pb-0">
-              {children}
-            </main>
+                {children}
+              </main>
               <Footer />
             </div>
             <Chatbot />
