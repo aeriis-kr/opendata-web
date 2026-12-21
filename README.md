@@ -44,7 +44,7 @@ open-data-mcp-web/
 
 ### 빠른 시작
 
-사전 요구 사항: Node.js 20+ (권장), pnpm 9+ 또는 npm 10+
+사전 요구 사항: Node.js 24, pnpm 10 (권장) 또는 npm 10+
 
 1. 저장소 클론 및 의존성 설치
 
