@@ -11,16 +11,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-FROM node:20
+FROM node:24
 
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.20.0
 
 WORKDIR /app/
 
 COPY package.json .
 COPY . .
 
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
 
 RUN pnpm run dep:gen
 
