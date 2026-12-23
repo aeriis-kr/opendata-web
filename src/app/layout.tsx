@@ -21,6 +21,7 @@ import { Header } from "@/widgets/header";
 import { Footer } from "@/widgets/footer";
 import { QueryProvider } from "./provider/query-provider";
 import { DataTableProvider } from "@/features/document-list";
+import { Chatbot } from "@/features/chatbot";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,7 +41,11 @@ export const viewport = {
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="ko">
       <body suppressHydrationWarning>
@@ -65,9 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <DataTableProvider>
             <div className="min-h-screen flex flex-col bg-background">
               <Header />
-              <main className="flex-1 pt-6 md:pt-10 px-4 md:px-6 pb-24 md:pb-0">{children}</main>
+              <main className="flex-1 pt-6 md:pt-10 px-4 md:px-6 pb-24 md:pb-0">
+                {children}
+              </main>
               <Footer />
             </div>
+            <Chatbot />
           </DataTableProvider>
         </QueryProvider>
         <Toaster />
