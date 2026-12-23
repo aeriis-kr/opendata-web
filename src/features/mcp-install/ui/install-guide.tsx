@@ -75,7 +75,7 @@ export function InstallGuide() {
           id="mcp-service-key"
           type="password"
           autoComplete="off"
-          placeholder="디코딩(Decoding)된 인증키"
+          placeholder="공공데이터포털에서 발급받은 인증키"
           value={serviceKey}
           onChange={(event) => setServiceKey(event.target.value)}
         />
