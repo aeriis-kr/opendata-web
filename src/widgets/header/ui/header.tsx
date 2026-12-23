@@ -42,7 +42,7 @@ export function Header() {
         type="button"
         className="text-base px-2 font-medium cursor-pointer text-muted-foreground hover:text-primary transition-colors duration-200"
         onClick={() => {
-          window.open("https://smithery.ai/server/@iosif2/opendata-mcp");
+          router.push("/install");
           setMobileMenuOpen(false);
         }}
       >
@@ -110,7 +110,7 @@ export function Header() {
               type="button"
               className="text-left text-base py-2 font-medium text-muted-foreground hover:text-primary transition-colors"
               onClick={() => {
-                window.open("https://smithery.ai/server/@iosif2/opendata-mcp");
+                router.push("/install");
                 setMobileMenuOpen(false);
               }}
             >

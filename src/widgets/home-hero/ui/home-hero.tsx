@@ -17,6 +17,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/shared/ui/button";
 import { ProgressSection } from "@/features/success-rate";
 
 const HERO_SLIDES = [
@@ -108,9 +110,16 @@ export function HomeHero() {
                     <div className="w-[100px] md:w-[140px] h-[100px] md:h-[140px]" />
                   )}
                 </div>
-                <h2 className="font-medium text-muted-foreground text-center md:text-left text-base md:text-lg leading-relaxed">
-                  {slide.subtitle}
-                </h2>
+                <div className="flex flex-col gap-2">
+                  <h2 className="font-medium text-muted-foreground text-center md:text-left text-base md:text-lg leading-relaxed">
+                    {slide.subtitle}
+                  </h2>
+                  {index === 0 && (
+                    <Button asChild size="sm" className="hidden md:inline-flex self-start">
+                      <Link href="/install">MCP 설치하기</Link>
+                    </Button>
+                  )}
+                </div>
                 <div
                   className="min-h-[80px] md:min-h-[100px] col-span-2"
                   style={{ gridColumn: "1 / -1" }}
